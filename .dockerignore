@@ -1,0 +1,11 @@
+.git/
+.vs/
+**/bin/
+**/obj/
+**/TestResults/
+src/HomeKitchen.Api/data/
+src/HomeKitchen.Maui/
+src/HomeKitchen.Presentation/
+docs/
+scripts/
+tests/

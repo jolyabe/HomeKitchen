@@ -1,0 +1,13 @@
+name: home-kitchen
+
+services:
+  kitchen-api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5278:8080"
+    volumes:
+      - kitchen-data:/data
+
+volumes:
+  kitchen-data:

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HomeKitchen.Api/HomeKitchen.Api.csproj" />
+    <Project Path="src/HomeKitchen.Contracts/HomeKitchen.Contracts.csproj" />
+    <Project Path="src/HomeKitchen.Maui/HomeKitchen.Maui.csproj" />
+    <Project Path="src/HomeKitchen.Presentation/HomeKitchen.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HomeKitchen.Api.Tests/HomeKitchen.Api.Tests.csproj" />
+    <Project Path="tests/HomeKitchen.Presentation.Tests/HomeKitchen.Presentation.Tests.csproj" />
+  </Folder>
+</Solution>
