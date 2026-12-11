@@ -3,7 +3,8 @@
 Мобильное приложение для подбора блюд по продуктам дома, планирования меню и ведения списка покупок. Клиент на .NET MAUI, API на ASP.NET Core, данные хранятся в SQLite. При первом запуске API добавляет тосты, омлет, пасту, базовые ингредиенты и несколько блюд на текущую неделю.
 
 [Интерактивный макет Figma](https://www.figma.com/proto/AFP6Vv3DMykecqYtZl8pIV/?node-id=3-88&starting-point-node-id=3%3A2&scaling=scale-down)
-[APK файл] (https://drive.google.com/file/d/1QhQcbGXZKUHeYxJKB2bobYCo6R30Nb2i/view?usp=sharing)
+
+[APK файл](https://drive.google.com/file/d/1QhQcbGXZKUHeYxJKB2bobYCo6R30Nb2i/view?usp=sharing)
 # Запуск
 ## Android
 
