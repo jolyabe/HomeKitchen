@@ -6,7 +6,7 @@
 
 ## Android с серверным API
 
-Скачайте [APK из GitHub Releases](https://github.com/holo2k/HomeKitchenMAUI/releases/latest) и установите его на телефон или эмулятор. Приложение обращается к учебному серверу. Проверьте его доступность на [странице состояния API](https://projectdomain.ru/kitchen/health).
+Соберите локальный APK и установите его на телефон или эмулятор. Приложение обращается к учебному серверу. Проверьте его доступность на [странице состояния API](https://projectdomain.ru/kitchen/health).
 
 Обычная сборка использует `https://projectdomain.ru/kitchen/`. Устройства, подключённые к одному API, работают с общей базой. Для сборки нужны .NET SDK 10, рабочая нагрузка .NET MAUI для Android, Android SDK и JDK. Выполните команду из корня проекта.
 
