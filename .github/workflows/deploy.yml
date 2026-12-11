@@ -1,0 +1,48 @@
+name: Deploy Home Kitchen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: home-kitchen-server
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Test API and presentation
+        run: |
+          dotnet test tests/HomeKitchen.Api.Tests --configuration Release
+          dotnet test tests/HomeKitchen.Presentation.Tests --configuration Release
+      - name: Build API image
+        run: docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "home-kitchen-api:$GITHUB_SHA" .
+      - name: Deploy API over SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.KITCHEN_DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.KITCHEN_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" > "$ssh_dir/deploy_key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          docker image save "home-kitchen-api:$GITHUB_SHA" | gzip -1 | \
+            ssh -T -i "$ssh_dir/deploy_key" -o BatchMode=yes -o IdentitiesOnly=yes \
+              -o ConnectTimeout=15 -o ServerAliveInterval=20 -o ServerAliveCountMax=3 \
+              -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+              homekitchen-deploy@31.57.40.204 "deploy $GITHUB_SHA"
+      - name: Verify public HTTPS endpoint
+        run: curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 10 https://projectdomain.ru/kitchen/health

@@ -1,0 +1,2 @@
+Defaults:homekitchen-deploy env_keep += "SSH_ORIGINAL_COMMAND"
+homekitchen-deploy ALL=(root) NOPASSWD: /usr/local/sbin/homekitchen-deploy ""

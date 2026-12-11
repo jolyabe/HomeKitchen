@@ -46,6 +46,14 @@ handle_path /kitchen/* {
 
 После настройки проверьте `https://projectdomain.ru/kitchen/health` и `https://projectdomain.ru/kitchen/api/recipes`. Если на прокси задано ограничение размера запроса, для загрузки фотографий нужно разрешить 5 МБ.
 
+### Автодеплой через GitHub Actions
+
+При отправке изменений в `main` workflow **Deploy Home Kitchen** проверяет тесты, собирает образ API и передаёт его на учебный сервер по SSH. Workflow также можно запустить вручную из Actions для ветки `main`. После обновления проверяются API, каталог рецептов и HTTPS снаружи.
+
+На сервере скрипт `deploy/homekitchen-deploy.sh` устанавливается в `/usr/local/sbin/homekitchen-deploy`, а правило `deploy/homekitchen-deploy.sudoers` — в `/etc/sudoers.d/homekitchen-deploy`. SSH-ключ пользователя `homekitchen-deploy` запускает только этот скрипт через `sudo`. Скрипт использует конфигурацию Compose из `/opt/course-apps/kitchen` и обновляет сервис `kitchen-api` с существующим томом SQLite. При сбое проверки скрипт возвращает прежний образ, если он доступен. Для отката изменений схемы базы нужна резервная копия.
+
+В настройках GitHub Actions нужны два секрета. В `KITCHEN_DEPLOY_SSH_KEY` хранится приватный ключ пользователя развёртывания. В `KITCHEN_DEPLOY_KNOWN_HOSTS` хранится проверенный публичный ключ SSH-сервера. Для переезда на другой сервер также обновите адрес в workflow.
+
 ## Демоверсия для проверки на Android
 
 Нужны .NET SDK 10, рабочая нагрузка .NET MAUI для Android, Android SDK, JDK и запущенный эмулятор. Выполняйте команды из корня проекта.
